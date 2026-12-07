@@ -1,11 +1,12 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faHeart, faLocationDot, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
+import { useFavorites } from '../hooks/useFavorites'
 import './ProductCard.css'
 
 function ProductCard({ listing, compact = false }) {
-  const [favorite, setFavorite] = useState(false)
+  const { isFavorite, toggleFavorite } = useFavorites()
+  const favorite = isFavorite(listing.id)
 
   return (
     <article className={`product-card ${compact ? 'product-card--compact' : ''}`}>
@@ -16,9 +17,9 @@ function ProductCard({ listing, compact = false }) {
       <button
         type="button"
         className={`product-card__favorite ${favorite ? 'is-favorite' : ''}`}
-        onClick={() => setFavorite((value) => !value)}
+        onClick={() => toggleFavorite(listing.id)}
         aria-pressed={favorite}
-        aria-label={favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+        aria-label={`${favorite ? 'Retirer' : 'Ajouter'} ${listing.title} ${favorite ? 'des' : 'aux'} favoris`}
       >
         <FontAwesomeIcon icon={faHeart} />
       </button>

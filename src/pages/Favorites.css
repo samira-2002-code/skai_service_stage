@@ -1,0 +1,57 @@
+.favorites-page {
+  min-height: 520px;
+  padding: 52px 0 76px;
+  background: #f7f9fc;
+}
+
+.favorites-heading {
+  margin-bottom: 28px;
+}
+
+.favorites-heading > span {
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.favorites-heading h1 {
+  margin: 8px 0;
+  color: var(--navy);
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.favorites-heading p,
+.favorites-empty p {
+  color: var(--muted);
+}
+
+.favorites-empty {
+  padding: 64px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.favorites-empty h2 {
+  color: var(--navy);
+}
+
+.favorites-empty a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  margin-top: 12px;
+  padding: 0 16px;
+  border-radius: 7px;
+  background: var(--orange);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.favorites-empty a:focus-visible {
+  outline: 3px solid rgba(255, 122, 26, .5);
+  outline-offset: 3px;
+}

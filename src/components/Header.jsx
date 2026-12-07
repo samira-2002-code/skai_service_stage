@@ -110,7 +110,7 @@ function Header() {
           </Link>
 
           <Link
-            to="/login"
+            to="/favorites"
             className="header-icon-button"
             aria-label="Favoris"
             title="Favoris"
