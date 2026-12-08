@@ -1,122 +1,123 @@
 # Piesty Auto
 
-Piesty Auto is an early-stage React frontend prototype for an automotive parts marketplace in Morocco. It currently provides client-side pages and sample listing data; it is not connected to a backend and does not provide real accounts, messaging, or transactions.
+Piesty Auto est une marketplace de pièces automobiles destinée au Maroc. Le dépôt contient un frontend React/Vite et une API Laravel versionnée. Le frontend reste utilisable en mode démonstration sans backend; les parcours persistants sont activés explicitement avec `VITE_API_ENABLED`.
 
-## Current functionality
+## Fonctionnalités
 
-- Shared header and footer with client-side navigation.
-- Home page with category links, sample listings, search, and a location control.
-- Product catalogue with local search and category, city, condition, and price filters.
-- Product detail pages using the sample catalogue.
-- Favorites can be added from product cards or detail pages, viewed at `/favorites`, and persisted in browser `localStorage`.
-- Product details display validated seller contact actions when contact information is provided; otherwise, they explain that no valid contact details are available.
-- Login and registration forms that demonstrate client-side validation and messaging only.
-- Responsive layouts styled with page/component CSS.
+- Catalogue public avec recherche, filtres, tri et pagination; annonces de démonstration en mode autonome, annonces persistées en mode API.
+- Fiche annonce, contact vendeur, signalement et boutique publique.
+- Authentification buyer/seller par session Laravel Sanctum; favoris synchronisés pour les comptes connectés.
+- Espace vendeur: tableau de bord, profil de boutique, création/modification/suppression d’annonces, images, statuts et messages acheteurs.
+- Espace admin: comptes, catégories, annonces et signalements; les comptes administrateurs sont créés uniquement en ligne de commande.
+- Modération requise avant la première publication et après chaque modification d’annonce.
 
-The catalogue is static demo data. Favorites are local to the current browser and are not an account-backed database. The login/register flows do not authenticate users or create accounts. Reporting and other marketplace workflows are not connected to services.
+Les paiements, commandes, livraison, réinitialisation de mot de passe, vérification d’adresse email, géolocalisation et vérification d’identité des vendeurs ne sont pas implémentés. Les annonces dans `src/data/listings.js` sont des exemples et ne sont jamais présentées comme des données serveur lorsque l’API est activée.
 
-## Technology
-
-| Technology | Purpose |
-| --- | --- |
-| React and React DOM | UI and rendering |
-| Vite | Development server and production build |
-| React Router DOM | Client-side routes |
-| Font Awesome | Icons |
-| Oxlint | Linting |
-
-The project uses JavaScript and JSX. TypeScript type packages are installed, but the application does not currently use TypeScript.
-
-## Project structure
+## Architecture
 
 ```text
 Piesty_Auto/
-|-- index.html
-|-- package.json
-|-- package-lock.json
-|-- vite.config.js
+|-- src/                    # React, routes, pages, composants et client API
 |-- public/
-`-- src/
-    |-- App.jsx                 # Router and route definitions
-    |-- main.jsx                # React entry point
-    |-- components/
-    |   |-- Header.jsx / Header.css
-    |   |-- Footer.jsx / Footer.css
-    |   `-- ProductCard.jsx / ProductCard.css
-    |-- context/
-    |   |-- FavoritesContext.jsx
-    |   `-- FavoritesProvider.jsx
-    |-- data/
-    |   `-- listings.js         # Static demonstration data
-    |-- layouts/
-    |   `-- MainLayout.jsx      # Shared header, outlet, and footer
-    |-- pages/
-    |   |-- Home.jsx / Home.css
-    |   |-- Products.jsx / Products.css
-    |   |-- ProductDetails.jsx / ProductDetails.css
-    |   |-- Favorites.jsx / Favorites.css
-    |   `-- Login.jsx, Register.jsx / Auth.css
-    |-- services/
-    |   `-- favoriteStorage.js  # localStorage adapter for favorites
-    |-- hooks/
-    |   `-- useFavorites.js
-    |-- utils/
-    |   `-- contact.js          # Contact detail validation and link creation
-    `-- styles/
-        `-- global.css
+|-- backend/                # Laravel 13, API /api/v1, migrations et tests
+|-- README.md
+|-- DOCUMENTATION.md
+`-- INTERNSHIP_DEFENSE.md
 ```
 
-`src/hooks/useFavorites.js` exposes the favorites context, and `src/services/favoriteStorage.js` isolates browser storage operations. `src/index.css` is empty, while `src/App.css` contains unused Vite starter styles.
+Le détail du schéma, des autorisations, des endpoints et du démarrage se trouve dans [DOCUMENTATION.md](./DOCUMENTATION.md). Des questions/réponses pour la soutenance sont dans [INTERNSHIP_DEFENSE.md](./INTERNSHIP_DEFENSE.md).
 
-## Routes
+## Prérequis
 
-| Path | Page | Notes |
-| --- | --- | --- |
-| `/` | Home | Sample categories and listings |
-| `/products` | Product catalogue | Filters the local sample data |
-| `/products/:id` | Product details | Uses a sample listing |
-| `/favorites` | Favorites | Saved in this browser's localStorage |
-| `/login` | Login | Frontend demonstration only |
-| `/register` | Registration | Frontend demonstration only |
-| Other paths | Home | The catch-all route currently displays the home page |
+- Node.js 22+ et npm.
+- PHP 8.3+ avec `ctype`, `fileinfo`, `mbstring`, `openssl`, `pdo_mysql` et `zip`.
+- Composer 2.
+- MySQL 8+ ou une version maintenue de MariaDB, sur une base dédiée au projet.
 
-## Setup and development
+Laravel 13 exige PHP 8.3 ou plus. Sur le poste de développement, PHP 8.4 portable a été installé côte-à-côte sous `%LOCALAPPDATA%\PiestyTools\php-8.4`; XAMPP n’a pas été remplacé. L’instance MariaDB 10.4 de XAMPP n’est pas utilisée: elle est arrêtée et ancienne. Aucun accès à une base XAMPP existante n’est requis.
 
-Use a Node.js release supported by the installed Vite version.
+## Installation locale
 
-```bash
+### Backend
+
+Dans PowerShell:
+
+```powershell
+$phpDir = Join-Path $env:LOCALAPPDATA 'PiestyTools\php-8.4'
+$env:PATH = "$phpDir;$env:PATH"
+$env:PHPRC = Join-Path $phpDir 'php.ini'
+Set-Location .\backend
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+```
+
+Créez une base et un utilisateur MySQL **dédiés**, puis configurez `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` et `DB_PASSWORD` dans `backend/.env`. Ne réutilisez pas une base personnelle ou existante. Exemple à adapter dans un serveur MySQL réservé au projet:
+
+```sql
+CREATE DATABASE piesty_auto CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'piesty_app'@'localhost' IDENTIFIED BY '<mot-de-passe-local-unique>';
+GRANT ALL PRIVILEGES ON piesty_auto.* TO 'piesty_app'@'localhost';
+```
+
+Ne mettez jamais le mot de passe dans Git. Ensuite:
+
+```powershell
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve --host=localhost --port=8000
+```
+
+Créer un compte administrateur depuis la ligne de commande:
+
+```powershell
+php artisan app:create-admin admin@exemple.test
+```
+
+La commande demande le nom et un mot de passe d’au moins 12 caractères sans exposer de compte admin préconfiguré.
+
+### Frontend
+
+Dans un second terminal à la racine du dépôt:
+
+```powershell
 npm ci
+Copy-Item .env.example .env
+```
+
+Pour connecter l’interface à Laravel, modifiez `.env`:
+
+```dotenv
+VITE_API_ENABLED=true
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+Gardez `VITE_API_ENABLED=false` pour utiliser le prototype autonome. Les origines frontend doivent correspondre à `FRONTEND_URLS` et `SANCTUM_STATEFUL_DOMAINS` dans `backend/.env`; la configuration d’exemple autorise `localhost:5173` et `127.0.0.1:5173`.
+
+```powershell
 npm run dev
+```
+
+## Vérifications
+
+À la racine:
+
+```powershell
 npm run lint
 npm run build
-npm run preview
 ```
 
-There is no test script or automated test suite configured yet. The build output is written to `dist/`, which is ignored by Git.
+Dans `backend/` avec PHP 8.3+:
 
-## Known limitations
+```powershell
+php artisan test
+vendor\bin\pint --test
+```
 
-- No backend, API client, or database is present; only favorite IDs are persisted locally in the browser.
-- Listing information is static sample data; search and filters only operate on that data.
-- Favorites use localStorage through a small storage adapter and are not synchronized between users or devices.
-- Current sample listings contain no seller phone or email, so product contact actions show the unavailable-contact message. No fabricated seller phone numbers are included.
-- The geolocation control does not translate browser coordinates into a supported city or distance filter.
-- An unknown product ID currently displays the first sample listing.
-- Authentication, seller accounts, listing management, account-synced favorites, messaging, reporting, and transactions are not implemented.
-- Several calls to action are visual/demo links rather than completed marketplace workflows.
-- The HTML document still uses the default English language declaration and generic title although the interface is primarily French.
+Les tests Laravel utilisent SQLite en mémoire et ne touchent pas aux bases MySQL. La configuration MySQL réelle doit être vérifiée sur l’instance dédiée avant tout déploiement.
 
-Do not treat the sample content or frontend-only flows as real marketplace data or functionality.
+## Git et données sensibles
 
-## Suggested next steps
-
-1. Agree on product, account, and seller API contracts before implementing persistent workflows.
-2. Decide the desired behavior for unsupported product IDs, search synchronization, and geolocation.
-3. Add focused tests and accessibility/responsive checks as user-facing workflows are completed.
-4. Replace placeholder content and static sample data when a verified data source is available.
-
-## Git workflow
-
-- Keep feature work on a focused feature branch rather than directly on the shared integration branch.
-- Keep commits focused and run `npm run lint` and `npm run build` before opening a pull request.
-- Describe the user-visible changes, validation performed, and any demo/backend limitations in the pull request.
+- Le travail reste sur `feature/marketplace-seller-flow`; aucun push, merge, reset ou changement de branche n’est effectué.
+- Les fichiers `.env`, bases locales, `vendor/`, `node_modules/` et builds sont ignorés par Git.
+- Ne commitez ni secrets, ni données personnelles de test, ni fichiers locaux de base de données.

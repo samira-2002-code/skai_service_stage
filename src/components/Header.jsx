@@ -16,6 +16,7 @@ import {
   faBars,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
+import { useAuth } from "../hooks/useAuth";
 
 import "./Header.css";
 
@@ -24,6 +25,7 @@ function Header() {
   const [search, setSearch] = useState("");
   const [city, setCity] = useState("all");
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -44,7 +46,7 @@ function Header() {
 
           <span>
             <FontAwesomeIcon icon={faCircleCheck} />
-            Vendeurs et références vérifiés
+            Annonces avec informations détaillées
           </span>
 
           <span>
@@ -99,12 +101,12 @@ function Header() {
 
         {/* Header actions */}
         <div className="header-actions">
-          <Link to="/login" className="publish-button">
+          <Link to={user?.role === "seller" ? "/seller/listings" : "/register?role=professionnel"} className="publish-button">
             <FontAwesomeIcon icon={faPlus} />
             <span>Publier</span>
           </Link>
 
-          <Link to="/login" className="shop-button">
+          <Link to={user?.role === "seller" ? "/seller/shop" : "/register"} className="shop-button">
             <FontAwesomeIcon icon={faStore} />
             <span>Créer boutique</span>
           </Link>
@@ -119,7 +121,7 @@ function Header() {
           </Link>
 
           <Link
-            to="/login"
+            to={user?.role === "seller" ? "/seller/dashboard" : user?.role === "admin" ? "/admin/dashboard" : user ? "/" : "/login"}
             className="header-icon-button"
             aria-label="Mon compte"
             title="Mon compte"

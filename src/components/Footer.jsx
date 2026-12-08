@@ -86,8 +86,8 @@ function Footer() {
 
             <ul>
               <li><Link to="/products">Trouver une pièce</Link></li>
-              <li><Link to="/login">Publier une annonce</Link></li>
-              <li><Link to="/login">Créer une boutique</Link></li>
+              <li><Link to="/register?role=professionnel">Publier une annonce</Link></li>
+              <li><Link to="/register?role=professionnel">Créer une boutique</Link></li>
               <li><a href="mailto:contact@piesty.ma">Centre d'aide</a></li>
             </ul>
           </div>

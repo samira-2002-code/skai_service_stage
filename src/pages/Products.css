@@ -35,9 +35,11 @@
 .filters-panel fieldset { margin: 0; padding: 0; border: 0; }
 .price-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .catalog-results { min-width: 0; }
-.results-toolbar { height: 52px; display: flex; align-items: start; justify-content: space-between; }
+.results-toolbar { min-height: 52px; display: flex; align-items: start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .results-toolbar p { color: var(--muted); font-size: 13px; }
 .results-toolbar p strong { color: var(--navy); }
+.sort-control { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.sort-control select { min-height: 36px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
 .view-buttons { display: flex; gap: 5px; }
 .view-buttons button { width: 38px; height: 38px; border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; }
 .view-buttons button.active { border-color: var(--navy); background: var(--navy); color: #fff; }
@@ -50,6 +52,10 @@
 .empty-state h2 { color: var(--navy); }
 .empty-state p { color: var(--muted); }
 .empty-state button { height: 42px; border: 0; border-radius: 7px; background: var(--orange); color: #fff; font-weight: 800; cursor: pointer; }
+.catalog-pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; color: var(--muted); font-size: 13px; }
+.catalog-pagination button { min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--navy); cursor: pointer; }
+.catalog-pagination button:disabled { opacity: .5; cursor: not-allowed; }
+.filters-panel input:focus-visible, .filters-panel select:focus-visible, .sort-control select:focus-visible, .catalog-pagination button:focus-visible { outline: 3px solid rgba(255,122,26,.4); outline-offset: 2px; }
 @media (max-width: 1050px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 768px) {
   .catalog-layout { grid-template-columns: 1fr; }

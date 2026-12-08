@@ -1,4 +1,7 @@
 .details-page { padding: 28px 0 80px; background: #f7f9fc; }
+.details-not-found { min-height: 430px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; color: var(--muted); }
+.details-not-found h1 { margin: 0; color: var(--navy); }
+.details-not-found a { padding: 12px 16px; border-radius: 7px; background: var(--orange); color: #fff; font-weight: 800; text-decoration: none; }
 .breadcrumbs { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; color: var(--muted); font-size: 11px; }
 .breadcrumbs a { color: var(--muted); text-decoration: none; }
 .details-layout { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; }
@@ -15,6 +18,7 @@
 .details-info h1 { margin: 8px 0 14px; color: var(--navy); font-size: 34px; line-height: 1.2; }
 .details-price { display: block; color: var(--navy); font-size: 28px; }
 .details-specs { display: grid; grid-template-columns: repeat(3, 1fr); margin: 24px 0; border-block: 1px solid var(--line); }
+.details-specs--product { grid-template-columns: repeat(2, 1fr); margin: 12px 0 20px; }
 .details-specs div { display: flex; flex-direction: column; gap: 5px; padding: 17px 10px 17px 0; }
 .details-specs span { color: var(--muted); font-size: 10px; }
 .details-specs strong { color: var(--ink); font-size: 12px; }
@@ -29,9 +33,15 @@
 .seller-contact-options a { color: var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
 .seller-contact-options a:hover { color: var(--orange-dark); }
 .seller-contact-options p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.seller-message-form { display: grid; gap: 10px; }
+.seller-message-form label { display: grid; gap: 5px; color: var(--navy); font-size: 12px; font-weight: 700; }
+.seller-message-form input, .seller-message-form textarea, .seller-message-form select { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.seller-message-form button { min-height: 40px; border: 0; border-radius: 6px; background: var(--navy); color: #fff; font-weight: 700; cursor: pointer; }
+.seller-message-form button:disabled { opacity: .6; cursor: wait; }
 .details-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 16px; }
 .details-actions button { height: 38px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--muted); font-size: 10px; cursor: pointer; }
 .details-actions button.active { border-color: var(--orange); color: var(--orange); }
+.details-feedback { color: var(--muted); font-size: 12px; }
 .details-description { margin-top: 28px; padding: 28px; }
 .details-description h2 { color: var(--navy); }
 .details-description p { color: var(--muted); line-height: 1.8; }

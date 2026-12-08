@@ -30,7 +30,7 @@ function ProductCard({ listing, compact = false }) {
         </Link>
         <div className="product-card__meta">
           <span><FontAwesomeIcon icon={faLocationDot} /> {listing.city}</span>
-          {listing.isPro && <span className="seller-pro"><FontAwesomeIcon icon={faShieldHalved} /> Vérifié</span>}
+          {listing.isPro && <span className="seller-pro"><FontAwesomeIcon icon={faShieldHalved} /> Professionnel</span>}
         </div>
         <div className="product-card__footer">
           <strong>{listing.price.toLocaleString('fr-MA')} MAD</strong>

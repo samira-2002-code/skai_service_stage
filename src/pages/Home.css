@@ -81,6 +81,7 @@
   color: var(--navy);
   cursor: pointer;
 }
+.location-message { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
 .hero-search-button {
   height: 52px;
   border: 0;

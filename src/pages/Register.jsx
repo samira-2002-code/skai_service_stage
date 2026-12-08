@@ -1,15 +1,20 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEye, faEyeSlash, faGear } from '@fortawesome/free-solid-svg-icons'
+import { useAuth } from '../hooks/useAuth'
 import './Auth.css'
 
 function Register() {
-  const [role, setRole] = useState('particulier')
+  const { apiEnabled, register } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const [role, setRole] = useState(() => new URLSearchParams(location.search).get('role') === 'professionnel' ? 'professionnel' : 'particulier')
   const [showPassword, setShowPassword] = useState(false)
   const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const password = data.get('password')
@@ -21,8 +26,31 @@ function Register() {
       setMessage('Le numéro de téléphone marocain est invalide.')
     } else if (password !== confirmation) {
       setMessage('Les mots de passe ne correspondent pas.')
+    } else if (String(password).length < 8) {
+      setMessage('Le mot de passe doit contenir au moins 8 caractères.')
     } else if (!data.get('terms')) {
       setMessage('Veuillez accepter les conditions d’utilisation.')
+    } else if (apiEnabled) {
+      setLoading(true)
+      setMessage('')
+      try {
+        const user = await register({
+          name: String(data.get('name')).trim(),
+          email: String(data.get('email')).trim(),
+          phone: String(phone).replace(/\s/g, ''),
+          password,
+          password_confirmation: confirmation,
+          role: role === 'professionnel' ? 'seller' : 'buyer',
+          shop_name: data.get('shop'),
+          accepted_terms: true,
+        })
+        navigate(user.role === 'seller' ? '/seller/dashboard' : '/', { replace: true })
+      } catch (error) {
+        const firstFieldError = Object.values(error.errors || {})[0]?.[0]
+        setMessage(firstFieldError || error.message)
+      } finally {
+        setLoading(false)
+      }
     } else {
       setMessage('Compte de démonstration prêt — aucune donnée de compte réelle n’est enregistrée.')
     }
@@ -54,8 +82,8 @@ function Register() {
             </label>
           </div>
           <label className="terms"><input type="checkbox" name="terms" /> J’accepte les conditions d’utilisation</label>
-          {message && <div className="auth-message">{message}</div>}
-          <button className="auth-submit" type="submit">Créer mon compte</button>
+          {message && <div className="auth-message" role="alert">{message}</div>}
+          <button className="auth-submit" type="submit" disabled={loading}>{loading ? 'Création...' : 'Créer mon compte'}</button>
         </form>
         <p className="auth-switch">Déjà inscrit ? <Link to="/login">Se connecter</Link></p>
       </div>
